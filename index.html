@@ -1,0 +1,21 @@
+<!doctype html><html lang="fil"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Basa Grade 1</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#1F7A5A">
+<style>body{margin:0;background:#FFFDF5;color:#14342B;font:22px system-ui,sans-serif;text-align:center}
+main{max-width:34rem;margin:auto;padding:1.5rem}button{font:inherit;background:#1F7A5A;color:#fff;border:0;border-radius:1rem;padding:.7em 1.1em;margin:.4rem}
+.c button{font-size:2.6rem;min-width:5.5rem}.big{font-size:4rem;margin:1rem}.s{font-size:1.8rem}progress{width:100%}</style></head><body><main id="m"></main><script>
+const S=[["Tunog ng letra", [["", ["s", "m", "a"], "m"], ["", ["s", "o", "m"], "s"], ["", ["i", "a", "o"], "a"], ["", ["o", "a", "i"], "i"], ["", ["o", "i", "s"], "o"]]], ["Unang tunog", [["👁️", ["🐶", "🥭", "🐟"], "🥭"], ["🍌", ["🔑", "🏠", "🐱"], "🔑"], ["🐶", ["🥚", "🐍", "⚽"], "🐍"], ["🥛", ["🐔", "🐭", "🏠"], "🏠"], ["🐟", ["🐦", "☀️", "🐄"], "🐦"]]], ["Pagbuo ng pantig", [["", ["🐱", "🐶", "🐭"], "🐶"], ["", ["⚽", "🍌", "🔑"], "⚽"], ["", ["🐟", "🥚", "🏠"], "🏠"], ["", ["🔑", "🐔", "👁️"], "🔑"], ["", ["🐍", "🐔", "🐶"], "🐔"]]], ["Pagbasa ng salita", [["pusa", ["🐶", "🐱", "🐟"], "🐱"], ["mata", ["👁️", "🔑", "🏠"], "👁️"], ["daga", ["🐔", "⚽", "🐭"], "🐭"], ["ulan", ["🌧️", "☀️", "🥚"], "🌧️"], ["ibon", ["🐍", "🐦", "🍌"], "🐦"]]], ["Karaniwang salita", [["", ["ng", "ang", "ay"], "ang"], ["", ["mga", "may", "sa"], "mga"], ["", ["at", "ay", "ang"], "ay"], ["", ["si", "sa", "ay"], "sa"], ["", ["na", "ang", "ng"], "ng"]]], ["Pag-unawa sa pangungusap", [["Ang aso ay nasa bahay. Nasaan ang aso?", ["🏠", "🌧️", "🥛"], "🏠"], ["May saging si Ana. Ano ang mayroon si Ana?", ["⚽", "🍌", "🔑"], "🍌"], ["Kumain ng isda ang pusa. Sino ang kumain?", ["🐟", "🐶", "🐱"], "🐱"], ["Umuulan kaya basa si Ben. Bakit basa si Ben?", ["☀️", "🌧️", "⚽"], "🌧️"], ["Nawala ang susi ni Lola. Ano ang nawala?", ["🔑", "🐔", "👁️"], "🔑"]]]], I=S.flatMap(([,a],s)=>a.map((q,n)=>[s,n,q])), m=document.getElementById('m'), player=new Audio();
+let i=0, score=[];
+const say=()=>{const[s,n]=I[i];player.src=`audio/${s}_${n}.wav`;player.play().catch(()=>{})};
+function screen(html,buttons,cls){m.innerHTML=html;const d=document.createElement('div');d.className=cls||'';
+ for(const[label,fn] of buttons){const b=document.createElement('button');b.textContent=label;b.onclick=fn;d.append(b)}m.append(d)}
+function home(){player.pause();i=0;score=S.map(()=>0);screen('<p class="big">📖</p><h1>Magbasa tayo!</h1>',[['Magsimula',()=>{ask();say()}]])}
+function ask(){const[s,,[show,ch,ans]]=I[i];
+ screen(`<progress value="${i}" max="${I.length}"></progress><button onclick="say()">🔊 Ulitin</button><p class="${s==5?'s':'big'}">${show}</p>`,
+ ch.map(c=>[c,()=>{score[s]+=c===ans;i++;if(i<I.length){ask();say()}else done()}]),'c')}
+function done(){player.pause();screen('<p class="big">⭐</p><h2>Magaling! Tapos ka na.</h2>',[['Para sa guro o magulang',report],['Umulit',home]])}
+function report(){const w=S.findIndex((_,s)=>score[s]<4);
+ screen('<h2>Resulta</h2>'+S.map(([n],s)=>`<p>${n}: ${score[s]}/5</p>`).join('')+`<p><b>${w<0?'Pasado sa lahat ng kasanayan.':'Simulan ang remediation sa: '+S[w][0]}</b></p>`,[['Bumalik',home]])}
+home();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>

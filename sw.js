@@ -1,0 +1,4 @@
+const C='basa-df3df7c7', F=["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "audio/0_0.wav", "audio/0_1.wav", "audio/0_2.wav", "audio/0_3.wav", "audio/0_4.wav", "audio/1_0.wav", "audio/1_1.wav", "audio/1_2.wav", "audio/1_3.wav", "audio/1_4.wav", "audio/2_0.wav", "audio/2_1.wav", "audio/2_2.wav", "audio/2_3.wav", "audio/2_4.wav", "audio/3_0.wav", "audio/3_1.wav", "audio/3_2.wav", "audio/3_3.wav", "audio/3_4.wav", "audio/4_0.wav", "audio/4_1.wav", "audio/4_2.wav", "audio/4_3.wav", "audio/4_4.wav", "audio/5_0.wav", "audio/5_1.wav", "audio/5_2.wav", "audio/5_3.wav", "audio/5_4.wav"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F))));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('basa-')&&n!==C).map(n=>caches.delete(n))))));
+self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));
